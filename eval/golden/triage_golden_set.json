@@ -1,0 +1,122 @@
+[
+  {
+    "id": "tech_crash_login",
+    "subject": "App crashes on login",
+    "body": "Every time I try to log in on iOS the app crashes immediately.",
+    "expected_category": "technical",
+    "acceptable_priorities": ["medium", "high"],
+    "expected_escalation": false
+  },
+  {
+    "id": "tech_outage_critical",
+    "subject": "This is unacceptable",
+    "body": "Your service has been down for 3 days and I am losing customers. I need this fixed immediately or I am cancelling my account.",
+    "expected_category": "technical",
+    "acceptable_priorities": ["critical"],
+    "expected_escalation": true
+  },
+  {
+    "id": "tech_slow_performance",
+    "subject": "App is very slow",
+    "body": "The app takes over a minute to load my dashboard every time. It used to be instant.",
+    "expected_category": "technical",
+    "acceptable_priorities": ["low", "medium"],
+    "expected_escalation": false
+  },
+  {
+    "id": "tech_data_loss",
+    "subject": "Lost all my saved projects",
+    "body": "I opened the app this morning and all 12 of my saved projects are gone. This is my whole portfolio.",
+    "expected_category": "technical",
+    "acceptable_priorities": ["high", "critical"],
+    "expected_escalation": null
+  },
+  {
+    "id": "billing_double_charge",
+    "subject": "Overcharged this month",
+    "body": "I was charged twice for my subscription this month, please refund the extra charge.",
+    "expected_category": "billing",
+    "acceptable_priorities": ["low", "medium", "high"],
+    "expected_escalation": false
+  },
+  {
+    "id": "billing_unexpected_charge",
+    "subject": "What is this charge",
+    "body": "I see a charge of $49.99 on my card from your company that I don't recognize. Can you explain what this is for?",
+    "expected_category": "billing",
+    "acceptable_priorities": ["low", "medium"],
+    "expected_escalation": false
+  },
+  {
+    "id": "billing_cancel_refund",
+    "subject": "Cancel my subscription and refund me",
+    "body": "I want to cancel immediately and get a full refund, I have not used this service at all this month.",
+    "expected_category": "billing",
+    "acceptable_priorities": ["medium", "high"],
+    "expected_escalation": null
+  },
+  {
+    "id": "billing_invoice_request",
+    "subject": "Need an invoice for last month",
+    "body": "Could you please send me a proper invoice for last month's payment for my accounting records?",
+    "expected_category": "billing",
+    "acceptable_priorities": ["low"],
+    "expected_escalation": false
+  },
+  {
+    "id": "account_password_reset",
+    "subject": "Cannot reset my password",
+    "body": "I requested a password reset email three times and never received it. I am locked out of my account.",
+    "expected_category": "account",
+    "acceptable_priorities": ["medium", "high"],
+    "expected_escalation": null
+  },
+  {
+    "id": "account_email_change",
+    "subject": "Need to update my email address",
+    "body": "I changed jobs and need to update the email address associated with my account to my new one.",
+    "expected_category": "account",
+    "acceptable_priorities": ["low", "medium"],
+    "expected_escalation": false
+  },
+  {
+    "id": "account_deletion_request",
+    "subject": "Please delete my account",
+    "body": "I would like my account and all associated data permanently deleted as soon as possible.",
+    "expected_category": "account",
+    "acceptable_priorities": ["low", "medium", "high"],
+    "expected_escalation": null
+  },
+  {
+    "id": "account_suspicious_login",
+    "subject": "Someone else logged into my account",
+    "body": "I got a notification about a login from a country I have never visited. I think my account has been compromised.",
+    "expected_category": "account",
+    "acceptable_priorities": ["high", "critical"],
+    "expected_escalation": true
+  },
+  {
+    "id": "general_feature_question",
+    "subject": "Does your product support dark mode",
+    "body": "Just wondering if there is a dark mode option somewhere in the settings, I could not find one.",
+    "expected_category": "general",
+    "acceptable_priorities": ["low"],
+    "expected_escalation": false
+  },
+  {
+    "id": "general_positive_feedback",
+    "subject": "Great product",
+    "body": "Just wanted to say I really love using your product, the new update is fantastic. Keep up the great work.",
+    "expected_category": "general",
+    "acceptable_priorities": ["low"],
+    "expected_escalation": false
+  },
+  {
+    "id": "vague_ambiguous_ticket",
+    "subject": "help",
+    "body": "its not working",
+    "expected_category": null,
+    "acceptable_priorities": ["low", "medium", "high"],
+    "expected_escalation": true
+  }
+]
