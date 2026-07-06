@@ -1,18 +1,48 @@
 # TriageOps
 
-An agentic support-ticket triage and escalation platform. Phase 1 of a 4-phase build:
-core triage agent, multi-agent orchestration, evaluation harness, and production
-observability.
+An agentic support-ticket triage and escalation platform: a triage agent
+classifies incoming tickets, hands off to a specialist agent to draft a
+response, and a hand-rolled state machine decides whether the result can
+auto-resolve or needs a human. Includes a golden-dataset evaluation
+harness, OpenTelemetry tracing, structured logging with PII redaction,
+prompt-injection defense, and a React dashboard for demoing the pipeline
+live.
 
-## Phase 1 scope
+See [`docs/`](./docs) for architecture, a full decision log, evaluation
+methodology, and security/observability design.
 
-- FastAPI backend with Postgres storage
-- Ticket ingestion endpoint that runs a single LLM triage agent (Ollama)
-- Structured output enforced via Pydantic schemas, with retry on malformed JSON
-- Escalation flag based on a confidence threshold
-- Full decision audit trail persisted per ticket
+## Run with Docker (recommended)
 
-## Setup
+The fastest way to get the full backend running, including Postgres and
+migrations, with no local Python setup:
+
+```bash
+docker compose up --build
+```
+
+This starts Postgres, runs Alembic migrations automatically, and starts the
+API on `http://localhost:8000`. It expects Ollama running on your host
+machine (not in the container) — pull the model first if you haven't:
+
+```bash
+ollama pull llama3.2:latest
+```
+
+`docker-compose.yml` points the API container at your host's Ollama via
+`host.docker.internal`, so no extra config is needed on macOS/Windows. On
+native Linux Docker, you may need to add
+`--add-host=host.docker.internal:host-gateway` support or point
+`OLLAMA_BASE_URL` at your host's actual LAN IP instead.
+
+To reset the database entirely (drops all tickets and re-runs migrations
+from scratch):
+
+```bash
+docker compose down -v
+docker compose up --build
+```
+
+## Manual setup (for running tests/eval without containers)
 
 ```bash
 python3 -m venv .venv
@@ -21,16 +51,11 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Update `.env` with your Postgres connection string and Ollama model. Make sure
-Ollama is running locally with the configured model pulled:
+Update `.env` with your Postgres connection string and Ollama model, then
+run migrations and start the API directly:
 
 ```bash
-ollama pull llama3.2:latest
-```
-
-## Run
-
-```bash
+alembic upgrade head
 uvicorn app.main:app --reload
 ```
 
@@ -88,7 +113,7 @@ complete, each with its own reasoning and confidence score.
 
 ## Evaluation harness
 
-Phase 3 adds a golden dataset and scoring harness to track triage accuracy over
+A golden dataset and scoring harness to track triage accuracy over
 time, independent of the mocked unit tests.
 
 - `eval/golden/triage_golden_set.json` — 15 labeled tickets covering all four
@@ -119,7 +144,7 @@ touches your Postgres data. Unlike `tests/`, this makes real LLM calls and
 is meant to be run manually or on a schedule, not on every commit — use it
 to check for regressions any time you change a prompt or swap models.
 
-## Observability and security (Phase 4)
+## Observability and security
 
 - `app/observability/logging_config.py` — structured JSON logging. Every log
   line is a JSON object with timestamp, level, and structured fields.
@@ -165,13 +190,16 @@ None of this requires extra infrastructure to run locally — tracing prints
 spans to stdout and logging writes JSON to stdout, both visible via
 `docker compose logs api`.
 
-## Roadmap
+## Features
 
-- ~~Phase 2 — multi-agent orchestration~~ (done): triage agent hands off to
-  specialist agents (technical, billing, account), hand-rolled state machine,
-  circuit breaker for LLM calls
-- ~~Phase 3 — evaluation harness~~ (done): golden dataset, exact-match scoring,
-  placeholder-leak detection, CLI harness with threshold-based gating
-- ~~Phase 4 — observability and hardening~~ (done): OpenTelemetry tracing,
-  structured logging with PII redaction, prompt-injection defense,
-  token/latency tracking
+- Multi-agent pipeline: triage agent classifies category, priority, and
+  sentiment; specialist agents (technical, billing, account, general) draft
+  responses; a hand-rolled state machine decides escalation at each step
+- Circuit breaker and retry logic around every LLM call
+- Alembic-managed Postgres schema
+- Golden-dataset evaluation harness with exact-match scoring,
+  placeholder-leak detection, and threshold-based gating
+- OpenTelemetry tracing, structured JSON logging with PII redaction, and
+  prompt-injection defense
+- React/TypeScript dashboard for submitting tickets and watching them move
+  through the pipeline live
